@@ -1,0 +1,24 @@
+$C = "../../Common.ui";
+
+// Editor: one task or reward with edit and delete buttons.
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 34, Top: 3);
+  Background: #000000(0.25);
+  Padding: (Horizontal: 6, Vertical: 2);
+
+  Label #Text {
+    FlexWeight: 1;
+    Style: (FontSize: 13, TextColor: #d3dee3, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  $C.@SmallSecondaryTextButton #Edit {
+    @Text = "Edit";
+  }
+
+  $C.@SmallSecondaryTextButton #Delete {
+    @Text = "X";
+    @Anchor = Anchor(Width: 34, Left: 4);
+  }
+}

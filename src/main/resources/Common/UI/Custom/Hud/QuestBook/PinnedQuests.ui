@@ -1,0 +1,12 @@
+// Pinned quests at the right edge of the screen. Position and height come from QuestHud.
+Group #QuestHud {
+  Anchor: (Top: 220, Right: 20, Width: 310, Height: 60);
+  Background: #000000(0.45);
+  Padding: (Horizontal: 12, Vertical: 8);
+  LayoutMode: Top;
+
+  Group #HudList {
+    FlexWeight: 1;
+    LayoutMode: Top;
+  }
+}

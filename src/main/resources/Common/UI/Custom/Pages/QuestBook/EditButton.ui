@@ -1,0 +1,7 @@
+$C = "../../Common.ui";
+
+// Editor: one button.
+$C.@SmallSecondaryTextButton {
+  @Text = "";
+  @Anchor = Anchor(Top: 4);
+}

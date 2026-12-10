@@ -1,0 +1,8 @@
+// Editor: a clickable spot on the tree to place the selected quest.
+Button {
+  Style: (
+    Default: (Background: #7a9cc6(0.18)),
+    Hovered: (Background: #E8A93B(0.55)),
+    Pressed: (Background: #E8A93B(0.8))
+  );
+}

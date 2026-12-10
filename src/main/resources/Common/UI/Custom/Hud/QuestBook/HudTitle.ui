@@ -1,0 +1,6 @@
+// Title of a pinned quest.
+Label {
+  Anchor: (Height: 22);
+  Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center);
+  Text: "";
+}

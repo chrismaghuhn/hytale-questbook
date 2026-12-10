@@ -1,0 +1,6 @@
+// Heading of a chapter group in the left list.
+Label {
+  Anchor: (Height: 26, Top: 4);
+  Style: (FontSize: 13, RenderBold: true, RenderUppercase: true, TextColor: #878e9c, VerticalAlignment: Center);
+  Text: "";
+}

@@ -1,0 +1,55 @@
+// One task in the detail panel. The bar fill width comes from the server.
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 46, Bottom: 4);
+  Background: #000000(0.25);
+  Padding: (Full: 5);
+
+  Group #IconBox {
+    Anchor: (Width: 36, Height: 36, Right: 8);
+    Background: #000000(0.3);
+
+    ItemIcon #Icon {
+      Anchor: (Full: 2);
+      ShowItemTooltip: true;
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #Text {
+      Anchor: (Height: 20);
+      Style: (FontSize: 14, TextColor: #d3dee3, VerticalAlignment: Center);
+      Text: "";
+    }
+
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 14, Top: 2);
+
+      Group #Bar {
+        Anchor: (Width: 160, Height: 8, Top: 3);
+        Background: #000000(0.45);
+
+        Group #BarFill {
+          Anchor: (Left: 0, Top: 0, Height: 8, Width: 0);
+          Background: #7a9cc6;
+        }
+
+        Group #BarDone {
+          Anchor: (Full: 0);
+          Background: #5fbf6a;
+          Visible: false;
+        }
+      }
+
+      Label #Count {
+        FlexWeight: 1;
+        Style: (FontSize: 12, TextColor: #96a9be, HorizontalAlignment: End, VerticalAlignment: Center);
+        Text: "";
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+// A row under a reward: a pickable option of a "choice" reward, or a possible drop of a loot table.
+Button {
+  LayoutMode: Left;
+  Anchor: (Height: 34, Bottom: 3, Left: 16);
+  Padding: (Horizontal: 4, Vertical: 2);
+  Style: (
+    Default: (Background: #ffffff(0.02)),
+    Hovered: (Background: #ffffff(0.08)),
+    Pressed: (Background: #ffffff(0.14))
+  );
+
+  Group #Selected {
+    Anchor: (Width: 3, Right: 4);
+    Background: #E8A93B;
+    Visible: false;
+  }
+
+  Group #Radio {
+    Anchor: (Width: 14, Height: 14, Right: 6, Top: 8);
+    Background: #878e9c;
+    Visible: false;
+
+    Group {
+      Anchor: (Full: 2);
+      Background: #141c26;
+    }
+
+    Group #RadioOn {
+      Anchor: (Full: 3);
+      Background: #E8A93B;
+      Visible: false;
+    }
+  }
+
+  Group #IconBox {
+    Anchor: (Width: 28, Height: 28, Right: 8);
+    Background: #000000(0.3);
+
+    ItemIcon #Icon {
+      Anchor: (Full: 2);
+      ShowItemTooltip: true;
+    }
+  }
+
+  Label #Text {
+    FlexWeight: 1;
+    Style: (FontSize: 13, TextColor: #d3dee3, VerticalAlignment: Center);
+    Text: "";
+  }
+}

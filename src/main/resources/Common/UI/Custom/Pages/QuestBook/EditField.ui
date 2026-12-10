@@ -1,0 +1,17 @@
+$C = "../../Common.ui";
+
+// Editor: label + one-line text field.
+Group {
+  LayoutMode: Top;
+  Anchor: (Height: 56, Bottom: 2);
+
+  Label #Label {
+    Anchor: (Height: 18);
+    Style: (FontSize: 12, TextColor: #96a9be, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  $C.@TextField #Input {
+    @Anchor = Anchor(Height: 34);
+  }
+}

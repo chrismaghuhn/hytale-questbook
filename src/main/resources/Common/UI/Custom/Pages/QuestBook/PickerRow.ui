@@ -1,0 +1,32 @@
+// One entry in the editor's search list: icon, translated name and id.
+Button {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 2);
+  Padding: (Horizontal: 6, Vertical: 3);
+  Style: (
+    Default: (Background: #ffffff(0.03)),
+    Hovered: (Background: #E8A93B(0.25)),
+    Pressed: (Background: #E8A93B(0.45))
+  );
+
+  Group #IconBox {
+    Anchor: (Width: 34, Height: 34, Right: 10);
+    Background: #000000(0.3);
+
+    ItemIcon #Icon {
+      Anchor: (Full: 2);
+    }
+  }
+
+  Label #Name {
+    FlexWeight: 1;
+    Style: (FontSize: 14, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Label #Id {
+    Anchor: (Width: 260);
+    Style: (FontSize: 12, TextColor: #96a9be, VerticalAlignment: Center, HorizontalAlignment: End);
+    Text: "";
+  }
+}

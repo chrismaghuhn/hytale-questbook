@@ -1,0 +1,67 @@
+// One quest node on the tree canvas. Position and size come from the server (Anchor).
+Button {
+  Style: (
+    Default: (Background: #000000(0)),
+    Hovered: (Background: #ffffff(0.12)),
+    Pressed: (Background: #ffffff(0.22))
+  );
+
+  Group #Selected {
+    Anchor: (Full: -4);
+    Background: #ffffff(0.85);
+    Visible: false;
+  }
+
+  Group #FrameLocked {
+    Anchor: (Full: 0);
+    Background: #3a4350;
+    Visible: false;
+  }
+  Group #FrameAvailable {
+    Anchor: (Full: 0);
+    Background: #7a9cc6;
+    Visible: false;
+  }
+  Group #FrameProgress {
+    Anchor: (Full: 0);
+    Background: #4fc3d9;
+    Visible: false;
+  }
+  Group #FrameCompleted {
+    Anchor: (Full: 0);
+    Background: #E8A93B;
+    Visible: false;
+  }
+  Group #FrameClaimed {
+    Anchor: (Full: 0);
+    Background: #5fbf6a;
+    Visible: false;
+  }
+
+  Group #Inner {
+    Anchor: (Full: 3);
+    Background: #141c26;
+  }
+
+  ItemIcon #Icon {
+    Anchor: (Full: 7);
+  }
+
+  Group #LockShade {
+    Anchor: (Full: 3);
+    Background: #000000(0.6);
+    Visible: false;
+  }
+
+  Group #ClaimBadge {
+    Anchor: (Top: -6, Right: -6, Width: 16, Height: 16);
+    Background: #E8A93B;
+    Visible: false;
+
+    Label {
+      Anchor: (Full: 0);
+      Style: (FontSize: 13, RenderBold: true, TextColor: #1a1206, HorizontalAlignment: Center, VerticalAlignment: Center);
+      Text: "!";
+    }
+  }
+}

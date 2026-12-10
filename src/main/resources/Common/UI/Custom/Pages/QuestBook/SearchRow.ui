@@ -1,0 +1,37 @@
+// One search result: icon, quest title and chapter/status.
+Button {
+  LayoutMode: Left;
+  Anchor: (Height: 46, Bottom: 3);
+  Padding: (Horizontal: 6, Vertical: 4);
+  Style: (
+    Default: (Background: #ffffff(0.03)),
+    Hovered: (Background: #ffffff(0.10)),
+    Pressed: (Background: #ffffff(0.16))
+  );
+
+  Group #IconBox {
+    Anchor: (Width: 36, Height: 36, Right: 10);
+    Background: #000000(0.3);
+
+    ItemIcon #Icon {
+      Anchor: (Full: 2);
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #Title {
+      Anchor: (Height: 20);
+      Style: (FontSize: 15, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center);
+      Text: "";
+    }
+
+    Label #Sub {
+      Anchor: (Height: 16);
+      Style: (FontSize: 12, TextColor: #96a9be, VerticalAlignment: Center);
+      Text: "";
+    }
+  }
+}

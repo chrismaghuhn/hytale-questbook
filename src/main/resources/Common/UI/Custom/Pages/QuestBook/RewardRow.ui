@@ -1,0 +1,23 @@
+// One reward in the detail panel.
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 4);
+  Background: #000000(0.25);
+  Padding: (Full: 4);
+
+  Group #IconBox {
+    Anchor: (Width: 32, Height: 32, Right: 8);
+    Background: #000000(0.3);
+
+    ItemIcon #Icon {
+      Anchor: (Full: 2);
+      ShowItemTooltip: true;
+    }
+  }
+
+  Label #Text {
+    FlexWeight: 1;
+    Style: (FontSize: 14, TextColor: #E8A93B, VerticalAlignment: Center);
+    Text: "";
+  }
+}

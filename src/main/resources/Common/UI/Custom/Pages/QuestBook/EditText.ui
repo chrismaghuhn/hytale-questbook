@@ -1,0 +1,6 @@
+// Editor: small text line (hints, summaries).
+Label {
+  Anchor: (Height: 20);
+  Style: (FontSize: 13, TextColor: #b4c3d0, VerticalAlignment: Center);
+  Text: "";
+}

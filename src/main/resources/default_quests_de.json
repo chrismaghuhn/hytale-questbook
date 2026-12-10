@@ -1,0 +1,849 @@
+{
+  "title": "Questbuch",
+  "lootTables": {
+    "jagdbeute": {
+      "title": "Jagdbeute",
+      "icon": "Ingredient_Hide_Light",
+      "rolls": 2,
+      "entries": [
+        {
+          "item": "Ingredient_Hide_Light",
+          "min": 2,
+          "max": 4,
+          "weight": 5
+        },
+        {
+          "item": "Food_Kebab_Meat",
+          "min": 1,
+          "max": 3,
+          "weight": 4
+        },
+        {
+          "item": "Ingredient_Leather_Light",
+          "min": 1,
+          "max": 2,
+          "weight": 2
+        },
+        {
+          "item": "Food_Pie_Meat",
+          "amount": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "schatz": {
+      "title": "Schatztruhe",
+      "icon": "Rock_Gem_Ruby",
+      "rolls": 1,
+      "entries": [
+        {
+          "item": "Ingredient_Bar_Copper",
+          "min": 3,
+          "max": 6,
+          "weight": 6
+        },
+        {
+          "item": "Ingredient_Bar_Iron",
+          "min": 2,
+          "max": 4,
+          "weight": 3
+        },
+        {
+          "item": "Rock_Gem_Ruby",
+          "amount": 1,
+          "weight": 1
+        },
+        {
+          "item": "Rock_Gem_Sapphire",
+          "amount": 1,
+          "weight": 1
+        },
+        {
+          "item": "Rock_Gem_Diamond",
+          "amount": 1,
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "id": "haupt",
+      "title": "Hauptreihe",
+      "chapters": [
+        {
+          "id": "erste_schritte",
+          "title": "Erste Schritte",
+          "icon": "Wood_Oak_Trunk",
+          "description": "Holz, Werkzeug und Stein: die Grundlagen fürs Überleben.",
+          "quests": [
+            {
+              "id": "willkommen",
+              "title": "Willkommen!",
+              "description": "Das ist dein Questbuch. Quests schalten neue Quests frei. Fertige Quests geben dir Belohnungen. Tipp: Mit \"Auf Bildschirm anpinnen\" siehst du die Aufgaben einer Quest dauerhaft am Bildschirmrand. Oben rechts kannst du alle Quests durchsuchen. Mit dem Button EN/DE oben stellst du die Sprache um.",
+              "icon": "Bench_WorkBench",
+              "x": 0,
+              "y": 1,
+              "tasks": [
+                {
+                  "type": "checkmark",
+                  "title": "Questbuch geöffnet"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "id": "holz",
+              "title": "Holzfäller",
+              "description": "Fälle ein paar Bäume. Jede Holzart zählt.",
+              "icon": "Wood_Oak_Trunk",
+              "x": 2,
+              "y": 0,
+              "requires": [
+                "willkommen"
+              ],
+              "tasks": [
+                {
+                  "type": "break",
+                  "target": "Wood_*_Trunk",
+                  "amount": 10,
+                  "icon": "Wood_Oak_Trunk",
+                  "title": "Baue 10 Baumstämme ab"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Stick",
+                  "amount": 8
+                }
+              ]
+            },
+            {
+              "id": "fasern",
+              "title": "Pflanzenfasern",
+              "description": "Fasern brauchst du für fast alle ersten Werkzeuge.",
+              "x": 2,
+              "y": 2,
+              "requires": [
+                "willkommen"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Fibre",
+                  "amount": 10
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "id": "werkbank",
+              "title": "Die Werkbank",
+              "description": "Mit einer Werkbank kannst du viel mehr herstellen.",
+              "x": 4,
+              "y": 0,
+              "requires": [
+                "holz"
+              ],
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Bench_WorkBench",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 3
+                }
+              ]
+            },
+            {
+              "id": "werkzeug",
+              "title": "Erstes Werkzeug",
+              "description": "Stelle eine Spitzhacke und ein Beil her.",
+              "icon": "Tool_Pickaxe_Crude",
+              "x": 4,
+              "y": 2,
+              "requires": [
+                "holz",
+                "fasern"
+              ],
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Tool_Pickaxe_Crude",
+                  "amount": 1
+                },
+                {
+                  "type": "craft",
+                  "target": "Tool_Hatchet_Crude",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 8
+                }
+              ]
+            },
+            {
+              "id": "stein",
+              "title": "Steinbruch",
+              "description": "Baue Stein ab. Alle Steinsorten zählen.",
+              "icon": "Rock_Stone",
+              "x": 6,
+              "y": 1,
+              "requires": [
+                "werkzeug"
+              ],
+              "tasks": [
+                {
+                  "type": "break",
+                  "target": "Rock_Stone*",
+                  "amount": 32,
+                  "icon": "Rock_Stone",
+                  "title": "Baue 32 Stein ab"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Kebab_Meat",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "verteidigung",
+              "title": "Verteidigung",
+              "description": "Die Welt ist gefährlich. Stelle ein Schwert her.",
+              "x": 6,
+              "y": 3,
+              "requires": [
+                "werkzeug"
+              ],
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Weapon_Sword_Crude",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "id": "kapitel1_ziel",
+              "title": "Bereit für mehr",
+              "description": "Gib 20 Bruchstein ab, um das Kapitel abzuschließen. Danach öffnet sich das Kapitel Bergbau.",
+              "icon": "Rock_Stone_Cobble",
+              "size": 1.5,
+              "x": 8,
+              "y": 1,
+              "requires": [
+                "stein",
+                "werkbank"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Rock_Stone_Cobble",
+                  "amount": 20,
+                  "consume": true
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Bar_Copper",
+                  "amount": 5
+                },
+                {
+                  "type": "command",
+                  "command": "say {player} hat das Kapitel Erste Schritte gemeistert!",
+                  "title": "Ruhm auf dem Server",
+                  "icon": "Bench_WorkBench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bergbau",
+          "title": "Bergbau",
+          "icon": "Ore_Copper",
+          "description": "Erze finden, schmelzen und bessere Ausrüstung bauen.",
+          "requires": [
+            "kapitel1_ziel"
+          ],
+          "quests": [
+            {
+              "id": "kupfer_finden",
+              "title": "Kupferader",
+              "description": "Kupfererz findest du oft an Felswänden und in Höhlen.",
+              "icon": "Ore_Copper",
+              "x": 0,
+              "y": 0,
+              "tasks": [
+                {
+                  "type": "break",
+                  "target": "Ore_Copper*",
+                  "amount": 8,
+                  "icon": "Ore_Copper",
+                  "title": "Baue 8 Kupfererz ab"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "id": "ofen",
+              "title": "Der Ofen",
+              "description": "Im Ofen schmilzt du Erz zu Barren.",
+              "x": 0,
+              "y": 2,
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Bench_Furnace",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 8
+                }
+              ]
+            },
+            {
+              "id": "kupferbarren",
+              "title": "Kupferbarren",
+              "description": "Habe 10 Kupferbarren im Inventar.",
+              "x": 2,
+              "y": 1,
+              "requires": [
+                "kupfer_finden",
+                "ofen"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Bar_Copper",
+                  "amount": 10
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Bar_Copper",
+                  "amount": 3
+                }
+              ]
+            },
+            {
+              "id": "kupferwerkzeug",
+              "title": "Kupferwerkzeug",
+              "description": "Stelle eine Kupferspitzhacke ODER ein Kupferschwert her.",
+              "icon": "Tool_Pickaxe_Copper",
+              "mode": "any",
+              "x": 4,
+              "y": 0,
+              "requires": [
+                "kupferbarren"
+              ],
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Tool_Pickaxe_Copper",
+                  "amount": 1
+                },
+                {
+                  "type": "craft",
+                  "target": "Weapon_Sword_Copper",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Pie_Meat",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "kupferruestung",
+              "title": "Kupferrüstung",
+              "description": "Ein Brustpanzer schützt dich vor dem Schlimmsten.",
+              "x": 4,
+              "y": 2,
+              "requires": [
+                "kupferbarren"
+              ],
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Armor_Copper_Chest",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Pie_Apple",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "eisen",
+              "title": "Tiefer graben",
+              "description": "Eisenerz liegt tiefer als Kupfer.",
+              "icon": "Ore_Iron",
+              "x": 6,
+              "y": 1,
+              "requires": [
+                "kupferwerkzeug"
+              ],
+              "tasks": [
+                {
+                  "type": "break",
+                  "target": "Ore_Iron*",
+                  "amount": 16,
+                  "icon": "Ore_Iron",
+                  "title": "Baue 16 Eisenerz ab"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 16
+                }
+              ]
+            },
+            {
+              "id": "eisenbarren",
+              "title": "Meister des Bergbaus",
+              "description": "Gib 10 Eisenbarren ab.",
+              "icon": "Ingredient_Bar_Iron",
+              "size": 1.5,
+              "x": 8,
+              "y": 1,
+              "requires": [
+                "eisen"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Bar_Iron",
+                  "amount": 10,
+                  "consume": true
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Rock_Gem_Diamond",
+                  "amount": 1
+                },
+                {
+                  "type": "command",
+                  "command": "say {player} ist jetzt Meister des Bergbaus!",
+                  "title": "Ruhm auf dem Server",
+                  "icon": "Tool_Pickaxe_Iron"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neben",
+      "title": "Nebenquests",
+      "chapters": [
+        {
+          "id": "kueche",
+          "title": "Küche & Vorräte",
+          "icon": "Food_Pie_Apple",
+          "description": "Wer gut isst, überlebt länger.",
+          "quests": [
+            {
+              "id": "lagerfeuer",
+              "title": "Lagerfeuer",
+              "description": "Ein Lagerfeuer zum Kochen.",
+              "x": 0,
+              "y": 1,
+              "tasks": [
+                {
+                  "type": "craft",
+                  "target": "Bench_Campfire",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "aepfel",
+              "title": "Apfelernte",
+              "description": "Gib 6 Äpfel ab.",
+              "x": 2,
+              "y": 0,
+              "requires": [
+                "lagerfeuer"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Plant_Fruit_Apple",
+                  "amount": 6,
+                  "consume": true
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Pie_Apple",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "jaeger",
+              "title": "Jäger",
+              "description": "Sammle 5 leichte Häute.",
+              "x": 2,
+              "y": 2,
+              "requires": [
+                "lagerfeuer"
+              ],
+              "tasks": [
+                {
+                  "type": "item",
+                  "item": "Ingredient_Hide_Light",
+                  "amount": 5
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Pie_Meat",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jagd",
+          "title": "Jagd & Erkundung",
+          "icon": "Weapon_Shortbow_Crude",
+          "description": "Kämpfe, erkunde die Welt und finde Schätze.",
+          "quests": [
+            {
+              "id": "jagd_start",
+              "title": "Auf der Jagd",
+              "description": "Erlege ein paar Tiere. Die Beute ist zufällig.",
+              "icon": "Ingredient_Hide_Light",
+              "x": 0,
+              "y": 1,
+              "tasks": [
+                {
+                  "type": "kill",
+                  "target": "Rabbit,Chicken*,Pig*,Boar*,Sheep*,Cow*",
+                  "name": "Tiere",
+                  "amount": 5
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "loot_table",
+                  "table": "jagdbeute"
+                }
+              ]
+            },
+            {
+              "id": "wolfsjagd",
+              "title": "Wolfsjagd",
+              "description": "Wölfe greifen in Rudeln an. Sei vorsichtig! Danach darfst du dir eine Belohnung aussuchen.",
+              "icon": "Weapon_Sword_Copper",
+              "x": 2,
+              "y": 0,
+              "requires": [
+                "jagd_start"
+              ],
+              "tasks": [
+                {
+                  "type": "kill",
+                  "target": "Wolf_Black,Wolf_White",
+                  "name": "Wölfe",
+                  "amount": 3
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "choice",
+                  "title": "Wähle eine Belohnung:",
+                  "options": [
+                    {
+                      "item": "Weapon_Sword_Copper",
+                      "amount": 1
+                    },
+                    {
+                      "item": "Weapon_Shortbow_Crude",
+                      "amount": 1
+                    },
+                    {
+                      "item": "Armor_Copper_Chest",
+                      "amount": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "stage",
+                  "stage": "jaeger",
+                  "title": "Titel: Jäger"
+                }
+              ]
+            },
+            {
+              "id": "spinnen",
+              "title": "Spinnennest",
+              "description": "Spinnen leben in dunklen Ecken und Höhlen.",
+              "icon": "Rock_Gem_Ruby",
+              "x": 2,
+              "y": 2,
+              "requires": [
+                "jagd_start"
+              ],
+              "tasks": [
+                {
+                  "type": "kill",
+                  "target": "Spider*",
+                  "name": "Spinnen",
+                  "amount": 5
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "loot_table",
+                  "table": "schatz"
+                }
+              ]
+            },
+            {
+              "id": "hoehle",
+              "title": "Höhlenforscher",
+              "description": "Finde eine Höhle. Tipp für Admins: /questadmin where zeigt, wie Zone und Biom an deiner Position heißen.",
+              "icon": "Furniture_Crude_Torch",
+              "x": 4,
+              "y": 2,
+              "requires": [
+                "spinnen"
+              ],
+              "tasks": [
+                {
+                  "type": "location",
+                  "biome": "Cavern*,*Cave*",
+                  "name": "eine Höhle"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 16
+                }
+              ]
+            },
+            {
+              "id": "wueste",
+              "title": "Reise in die Wüste",
+              "description": "Wandere bis in die zweite Zone, die Wüste Howling Sands.",
+              "icon": "Food_Kebab_Meat",
+              "x": 4,
+              "y": 0,
+              "requires": [
+                "wolfsjagd"
+              ],
+              "tasks": [
+                {
+                  "type": "location",
+                  "zone": "Howling_Sands",
+                  "name": "die Heulenden Sande (Zone 2)"
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Pie_Meat",
+                  "amount": 4
+                }
+              ]
+            },
+            {
+              "id": "meisterjaeger",
+              "title": "Meisterjäger",
+              "description": "Nur echte Jäger (Stufe \"jaeger\" aus der Wolfsjagd) wagen sich an einen Bären.",
+              "icon": "Armor_Copper_Chest",
+              "size": 1.5,
+              "x": 6,
+              "y": 1,
+              "requires": [
+                "hoehle",
+                "wueste"
+              ],
+              "tasks": [
+                {
+                  "type": "stage",
+                  "stage": "jaeger",
+                  "title": "Als Jäger anerkannt"
+                },
+                {
+                  "type": "kill",
+                  "target": "Bear_Grizzly,Bear_Polar",
+                  "name": "Bär",
+                  "amount": 1
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "loot_table",
+                  "table": "schatz",
+                  "rolls": 3
+                },
+                {
+                  "type": "command",
+                  "command": "say {player} ist jetzt ein Meisterjäger!",
+                  "title": "Ruhm auf dem Server",
+                  "icon": "Weapon_Shortbow_Crude"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "naturkunde",
+          "title": "Naturkunde",
+          "icon": "Plant_Fruit_Apple",
+          "description": "Beobachte Tiere und die Welt um dich herum. Schau genau hin!",
+          "quests": [
+            {
+              "id": "tierkunde",
+              "title": "Tierkunde",
+              "description": "Schau dir ein Nutztier 3 Sekunden lang aus der Nähe an.",
+              "icon": "Ingredient_Hide_Light",
+              "x": 0,
+              "y": 1,
+              "tasks": [
+                {
+                  "type": "observe",
+                  "npc": "Cow*,Sheep*,Pig*,Chicken*",
+                  "name": "ein Nutztier",
+                  "distance": 8,
+                  "seconds": 3
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Food_Bread",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "id": "wolfsbeobachtung",
+              "title": "Wolfsbeobachtung",
+              "description": "Beobachte einen Wolf aus sicherer Entfernung (bis 16 Blöcke).",
+              "icon": "Weapon_Sword_Crude",
+              "x": 2,
+              "y": 0,
+              "requires": [
+                "tierkunde"
+              ],
+              "tasks": [
+                {
+                  "type": "observe",
+                  "npc": "Wolf_Black,Wolf_White",
+                  "name": "einen Wolf",
+                  "distance": 16,
+                  "seconds": 2
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "loot_table",
+                  "table": "jagdbeute"
+                }
+              ]
+            },
+            {
+              "id": "erzkunde",
+              "title": "Erzkunde",
+              "description": "Finde eine Erzader und sieh sie dir genau an.",
+              "icon": "Ore_Copper",
+              "x": 2,
+              "y": 2,
+              "requires": [
+                "tierkunde"
+              ],
+              "tasks": [
+                {
+                  "type": "observe",
+                  "block": "Ore_*",
+                  "name": "eine Erzader",
+                  "distance": 6
+                }
+              ],
+              "rewards": [
+                {
+                  "type": "item",
+                  "item": "Furniture_Crude_Torch",
+                  "amount": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

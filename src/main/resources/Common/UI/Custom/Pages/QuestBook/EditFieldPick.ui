@@ -1,0 +1,28 @@
+$C = "../../Common.ui";
+
+// Editor: label + text field + "Search" button that opens the search list.
+Group {
+  LayoutMode: Top;
+  Anchor: (Height: 56, Bottom: 2);
+
+  Label #Label {
+    Anchor: (Height: 18);
+    Style: (FontSize: 12, TextColor: #96a9be, VerticalAlignment: Center);
+    Text: "";
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 34);
+
+    $C.@TextField #Input {
+      @Anchor = Anchor(Height: 34);
+      FlexWeight: 1;
+    }
+
+    $C.@SmallSecondaryTextButton #Pick {
+      @Text = "Search";
+      @Anchor = Anchor(Left: 4, Width: 78);
+    }
+  }
+}

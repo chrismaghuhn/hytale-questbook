@@ -1,0 +1,6 @@
+// Editor: section heading.
+Label {
+  Anchor: (Height: 24, Top: 8);
+  Style: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #96a9be, VerticalAlignment: Center);
+  Text: "";
+}

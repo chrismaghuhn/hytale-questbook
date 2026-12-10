@@ -1,0 +1,332 @@
+$C = "../../Common.ui";
+
+// QuestBook main page: chapters (left), quest tree canvas (middle), quest details (right).
+// #Window, #MiddleColumn and #Canvas get their size from QuestBookPage (size button).
+Group {
+  LayoutMode: Middle;
+  Background: #000000(0.45);
+
+  $C.@Container #Window {
+    @CloseButton = true;
+    Anchor: (Width: 1264, Height: 700);
+
+    #Title {
+      Group {
+        $C.@Title #PageTitle {
+          @Text = "Quest Book";
+        }
+
+        $C.@HeaderSearch {
+          @MarginRight = 34;
+        }
+      }
+    }
+
+    #Content {
+      LayoutMode: Left;
+
+      // ---------------------------------------------------------- chapters
+      Group #ChapterColumn {
+        LayoutMode: Top;
+        Anchor: (Width: 250, Right: 10);
+        Background: #000000(0.25);
+        Padding: (Full: 8);
+
+        Group #ChapterList {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        }
+
+        $C.@SmallSecondaryTextButton #ClaimAllButton {
+          @Text = "Claim all rewards";
+          @Anchor = Anchor(Top: 6);
+        }
+
+        // editor tools (only with /questadmin edit)
+        Group #EditTools {
+          LayoutMode: Top;
+          Anchor: (Height: 120, Top: 6);
+          Visible: false;
+
+          $C.@SmallSecondaryTextButton #EdNewChapter {
+            @Text = "+ New chapter";
+          }
+          $C.@SmallSecondaryTextButton #EdNewQuest {
+            @Text = "+ New quest";
+            @Anchor = Anchor(Top: 4);
+          }
+          $C.@SmallSecondaryTextButton #EdExit {
+            @Text = "Exit editor";
+            @Anchor = Anchor(Top: 4);
+          }
+        }
+      }
+
+      // ---------------------------------------------------------- quest tree
+      Group #MiddleColumn {
+        LayoutMode: Top;
+        Anchor: (Width: 610, Right: 10);
+
+        Group #Toolbar {
+          LayoutMode: Left;
+          Anchor: (Height: 32, Bottom: 6);
+
+          Label #ChapterTitle {
+            FlexWeight: 1;
+            Style: (FontSize: 18, RenderBold: true, TextColor: #d3dee3, VerticalAlignment: Center);
+            Text: "";
+          }
+
+          $C.@SmallSecondaryTextButton #ZoomOut {
+            @Text = "-";
+            @Anchor = Anchor(Width: 34, Left: 12);
+          }
+          $C.@SmallSecondaryTextButton #ZoomIn {
+            @Text = "+";
+            @Anchor = Anchor(Width: 34, Left: 4);
+          }
+          $C.@SmallSecondaryTextButton #CenterView {
+            @Text = "Fit";
+            @Anchor = Anchor(Left: 4);
+          }
+          $C.@SmallSecondaryTextButton #SizeButton {
+            @Text = "Size";
+            @Anchor = Anchor(Left: 12);
+          }
+          $C.@SmallSecondaryTextButton #LangButton {
+            @Text = "DE";
+            @Anchor = Anchor(Left: 4);
+          }
+        }
+
+        Group #Canvas {
+          Anchor: (Width: 610, Height: 540);
+          Background: #0b1118(0.9);
+
+          Group #Lines {
+            Anchor: (Full: 0);
+          }
+
+          Group #Nodes {
+            Anchor: (Full: 0);
+          }
+
+          Group #PlaceGrid {
+            Anchor: (Full: 0);
+          }
+
+          Group #SearchResults {
+            Anchor: (Full: 8);
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            Visible: false;
+          }
+
+          Label #CanvasHint {
+            Anchor: (Full: 0);
+            Style: (FontSize: 16, TextColor: #5a6a7a, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+            Text: "";
+          }
+
+          // editor: search list for ids (opened with "Suchen" next to a field)
+          Group #Picker {
+            Anchor: (Full: 0);
+            Background: #0b1118(0.97);
+            Padding: (Full: 10);
+            LayoutMode: Top;
+            Visible: false;
+
+            Group {
+              LayoutMode: Left;
+              Anchor: (Height: 32);
+
+              Label #PickerTitle {
+                FlexWeight: 1;
+                Style: (FontSize: 17, RenderBold: true, TextColor: #E8A93B, VerticalAlignment: Center);
+                Text: "";
+              }
+
+              $C.@SmallSecondaryTextButton #PickerClose {
+                @Text = "Close";
+              }
+            }
+
+            $C.@TextField #PickerInput {
+              @Anchor = Anchor(Height: 36, Top: 6);
+              PlaceholderText: "Type to search (name or id) ...";
+            }
+
+            Label #PickerHint {
+              Anchor: (Height: 22, Top: 4);
+              Style: (FontSize: 12, TextColor: #96a9be, VerticalAlignment: Center);
+              Text: "";
+            }
+
+            Group #PickerList {
+              FlexWeight: 1;
+              LayoutMode: TopScrolling;
+              ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            }
+          }
+        }
+
+        // Mouse controls: drag the sliders to zoom and move the tree.
+        Group #ViewControls {
+          LayoutMode: Left;
+          Anchor: (Height: 24, Top: 6);
+
+          Label #LblZoom {
+            Anchor: (Width: 40);
+            Style: (FontSize: 13, TextColor: #96a9be, VerticalAlignment: Center);
+            Text: "Zoom";
+          }
+          Slider #ZoomSlider {
+            Anchor: (Width: 110, Height: 3, Top: 10);
+            Style: (...$C.@DefaultSliderStyle, Background: (Color: #333333));
+            Min: 40;
+            Max: 200;
+            Step: 5;
+            Value: 100;
+          }
+          Label #ZoomValue {
+            Anchor: (Width: 52, Left: 8);
+            Style: (FontSize: 13, TextColor: #d3dee3, VerticalAlignment: Center);
+            Text: "100 %";
+          }
+          Label #LblPanX {
+            Anchor: (Width: 64);
+            Style: (FontSize: 13, TextColor: #96a9be, VerticalAlignment: Center, HorizontalAlignment: End);
+            Text: "Sideways";
+          }
+          Slider #PanXSlider {
+            Anchor: (Width: 110, Height: 3, Top: 10, Left: 10);
+            Style: (...$C.@DefaultSliderStyle, Background: (Color: #333333));
+            Min: -100;
+            Max: 100;
+            Step: 1;
+            Value: 0;
+          }
+          Label #LblPanY {
+            Anchor: (Width: 64);
+            Style: (FontSize: 13, TextColor: #96a9be, VerticalAlignment: Center, HorizontalAlignment: End);
+            Text: "Height";
+          }
+          Slider #PanYSlider {
+            Anchor: (Width: 110, Height: 3, Top: 10, Left: 10);
+            Style: (...$C.@DefaultSliderStyle, Background: (Color: #333333));
+            Min: -100;
+            Max: 100;
+            Step: 1;
+            Value: 0;
+          }
+        }
+
+        Label #ChapterDescription {
+          Anchor: (Top: 6, Height: 40);
+          Style: (FontSize: 14, TextColor: #96a9be, Wrap: true);
+          Text: "";
+        }
+      }
+
+      // ---------------------------------------------------------- details
+      Group #DetailColumn {
+        LayoutMode: Top;
+        FlexWeight: 1;
+        Background: #000000(0.25);
+        Padding: (Full: 10);
+
+        // normal view of the selected quest
+        Group #ViewPanel {
+          LayoutMode: Top;
+          FlexWeight: 1;
+
+          Group #DetailHeader {
+            LayoutMode: Left;
+            Anchor: (Height: 52, Bottom: 6);
+
+            Group #DetailIconBox {
+              Anchor: (Width: 48, Height: 48, Right: 10);
+              Background: #000000(0.35);
+
+              ItemIcon #DetailIcon {
+                Anchor: (Full: 4);
+                ShowItemTooltip: true;
+              }
+            }
+
+            Group {
+              LayoutMode: Top;
+              FlexWeight: 1;
+
+              Label #DetailTitle {
+                Anchor: (Height: 28);
+                Style: (FontSize: 18, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center);
+                Text: "";
+              }
+
+              Label #DetailStatus {
+                Anchor: (Height: 20);
+                Style: (FontSize: 14, VerticalAlignment: Center);
+                Text: "";
+              }
+            }
+          }
+
+          Label #DetailDescription {
+            Anchor: (Height: 96, Bottom: 6);
+            Style: (FontSize: 14, TextColor: #b4c3d0, Wrap: true);
+            Text: "";
+          }
+
+          Label #TasksHeader {
+            Anchor: (Height: 22);
+            Style: $C.@SubtitleStyle;
+            Text: "Tasks";
+          }
+
+          Group #TaskList {
+            FlexWeight: 1;
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          }
+
+          Label #RewardsHeader {
+            Anchor: (Height: 22, Top: 6);
+            Style: $C.@SubtitleStyle;
+            Text: "Rewards";
+          }
+
+          Group #RewardList {
+            FlexWeight: 1;
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          }
+
+          $C.@SmallSecondaryTextButton #PinButton {
+            @Text = "Pin to screen";
+            @Anchor = Anchor(Top: 6);
+          }
+
+          $C.@SecondaryTextButton #SubmitButton {
+            @Text = "Hand in";
+            @Anchor = Anchor(Top: 6);
+          }
+
+          $C.@TextButton #ClaimButton {
+            @Text = "Claim reward";
+            @Anchor = Anchor(Top: 6);
+          }
+        }
+
+        // editor (only with /questadmin edit)
+        Group #EditPanel {
+          LayoutMode: TopScrolling;
+          FlexWeight: 1;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          Visible: false;
+        }
+      }
+    }
+  }
+}

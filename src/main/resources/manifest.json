@@ -1,0 +1,17 @@
+{
+  "Group": "QuestBook",
+  "Name": "QuestBook",
+  "Version": "1.6.0",
+  "Description": "Questbuch mit Kapiteln, Questreihen, Aufgaben und Belohnungen.",
+  "Authors": [
+    {
+      "Name": "Chris"
+    }
+  ],
+  "Main": "de.questbook.QuestBookPlugin",
+  "ServerVersion": ">=0.8.0 <0.9.0",
+  "IncludesAssetPack": true,
+  "Dependencies": {
+    "Hytale:NPC": "*"
+  }
+}

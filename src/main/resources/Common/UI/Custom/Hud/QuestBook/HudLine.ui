@@ -1,0 +1,6 @@
+// One task line of a pinned quest.
+Label {
+  Anchor: (Height: 18, Left: 6);
+  Style: (FontSize: 13, TextColor: #d3dee3, VerticalAlignment: Center);
+  Text: "";
+}
