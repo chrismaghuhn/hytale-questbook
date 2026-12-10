@@ -1,5 +1,5 @@
-# Builds QuestBook-<version>.jar with the JDK only (no Gradle needed).
-# Usage:  .\build.ps1            -> build/QuestBook-1.0.0.jar
+# Builds Questwright-<version>.jar with the JDK only (no Gradle needed).
+# Usage:  .\build.ps1            -> build/Questwright-<version>.jar
 #         .\build.ps1 -Install   -> also copies the jar into Hytale's Mods folder
 param(
     [string]$ServerJar = "$env:APPDATA\Hytale\install\release\package\game\latest\Server\HytaleServer.jar",
@@ -25,14 +25,15 @@ $ErrorActionPreference = 'Stop'
 if ($javacExit -ne 0) { throw 'javac failed' }
 
 Copy-Item -Recurse "$root\src\main\resources\*" $classes
-$jar = Join-Path $out "QuestBook-$version.jar"
+$jar = Join-Path $out "Questwright-$version.jar"
 & jar --create --file $jar -C $classes .
 if ($LASTEXITCODE -ne 0) { throw 'jar failed' }
 Write-Host "Built $jar"
 
 if ($Install) {
     $mods = "$env:APPDATA\Hytale\UserData\Mods"
-    Get-ChildItem $mods -Filter 'QuestBook-*.jar' -ErrorAction SilentlyContinue | Remove-Item
+    # also removes jars from before the rename (QuestBook-*.jar), so the mod is never loaded twice
+    Get-ChildItem $mods -Filter '*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'QuestBook-*.jar' -or $_.Name -like 'Questwright-*.jar' } | Remove-Item
     Copy-Item $jar $mods
     Write-Host "Installed to $mods"
 }

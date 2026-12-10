@@ -20,7 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
-/** Teams of players (teams.json). Hytale has no party system, so QuestBook keeps its own. */
+/** Teams of players (teams.json). Hytale has no party system, so Questwright keeps its own. */
 public final class TeamStore {
 
     /** One team. The owner can invite and kick. */
@@ -66,7 +66,7 @@ public final class TeamStore {
                 }
             }
         } catch (Exception e) {
-            logger.at(Level.WARNING).log("QuestBook: could not read teams.json: %s", e.getMessage());
+            logger.at(Level.WARNING).log("Questwright: could not read teams.json: %s", e.getMessage());
         }
     }
 
@@ -79,7 +79,7 @@ public final class TeamStore {
             }
             Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (IOException e) {
-            logger.at(Level.WARNING).log("QuestBook: could not save teams.json: %s", e.getMessage());
+            logger.at(Level.WARNING).log("Questwright: could not save teams.json: %s", e.getMessage());
         }
     }
 

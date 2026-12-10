@@ -15,7 +15,7 @@ import java.util.Properties;
 
 /**
  * Texts of the mod in English and German (resources lang/en.properties and lang/de.properties).
- * Hytale itself has no German, so the language is a QuestBook setting: per player (button in the book)
+ * Hytale itself has no German, so the language is a Questwright setting: per player (button in the book)
  * with the server default from config.json.
  */
 public final class Lang {

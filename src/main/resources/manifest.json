@@ -1,8 +1,8 @@
 {
-  "Group": "QuestBook",
-  "Name": "QuestBook",
-  "Version": "1.6.0",
-  "Description": "Questbuch mit Kapiteln, Questreihen, Aufgaben und Belohnungen.",
+  "Group": "Questwright",
+  "Name": "Questwright",
+  "Version": "1.6.1",
+  "Description": "Quest trees, tasks, rewards, a pinned-quest HUD, teams and an in-game editor (English/German).",
   "Authors": [
     {
       "Name": "Chris"

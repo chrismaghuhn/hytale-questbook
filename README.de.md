@@ -1,4 +1,6 @@
-# QuestBook – Questbuch-Mod für Hytale
+# Questwright – Questbuch-Mod für Hytale
+
+*(früher „QuestBook“)*
 
 Ein Questsystem wie FTB Quests: Kapitel, Quest-Bäume mit Abhängigkeiten, viele Aufgaben- und Belohnungstypen,
 angepinnte Quests im HUD, Teams und ein Editor im Spiel. Auf **Deutsch und Englisch** (jeder Spieler kann umschalten).
@@ -9,12 +11,16 @@ Gebaut und getestet gegen Hytale-Server **0.8.0** (Java 25).
 
 ## Installieren
 
-Lade `QuestBook-<version>.jar` unter [Releases](../../releases) herunter und lege die Datei nach
+Lade `Questwright-<version>.jar` unter [Releases](../../releases) herunter und lege die Datei nach
 `%APPDATA%\Hytale\UserData\Mods` (Einzelspieler) oder in den `mods`-Ordner deines Servers.
 
 Beim ersten Start schreibt die Mod Beispiel-Quests (27 Quests in 5 Kapiteln) in ihren Datenordner:
-auf einem Server `mods/QuestBook_QuestBook/quests.json`, im Einzelspieler `Saves/<Welt>/mods/QuestBook_QuestBook/quests.json`.
+auf einem Server `mods/Questwright_Questwright/quests.json`, im Einzelspieler `Saves/<Welt>/mods/Questwright_Questwright/quests.json`.
 Bearbeite sie dort oder im Spiel mit `/questadmin edit`. Nach Änderungen an der Datei reicht `/questadmin reload`.
+
+Kommst du von QuestBook (1.6.0 oder älter)? Entferne die alte `QuestBook-*.jar` aus dem Mods-Ordner. Beim ersten Start
+kopiert Questwright deine Quests und deinen Fortschritt von `QuestBook_QuestBook` nach `Questwright_Questwright`. Im
+Einzelspieler musst du die Mod eventuell in den Welt-Einstellungen neu aktivieren, weil sich ihre ID geändert hat.
 
 Neben `quests.json` liegt immer `quests.example.json` mit den neuesten Beispielen. Hast du `quests.json` nie bearbeitet,
 ersetzt ein Update sie automatisch durch die neuen Beispiele (alte Datei → `quests.json.bak`).
@@ -24,17 +30,17 @@ ersetzt ein Update sie automatisch durch die neuen Beispiele (alte Datei → `qu
 Du brauchst JDK 25 und ein installiertes Hytale (der Build nutzt dessen `HytaleServer.jar`, die nicht im Repository liegt).
 
 ```powershell
-.\build.ps1            # -> build/QuestBook-<version>.jar
+.\build.ps1            # -> build/Questwright-<version>.jar
 .\build.ps1 -Install   # kopiert die jar zusätzlich in Hytales Mods-Ordner
 ```
 
 ## Sprache
 
-Hytale selbst hat kein Deutsch, darum bringt QuestBook deutsche und englische Texte selbst mit.
+Hytale selbst hat kein Deutsch, darum bringt Questwright deutsche und englische Texte selbst mit.
 
 * Jeder Spieler schaltet mit dem Button **EN/DE** im Questbuch um (wird pro Spieler gespeichert).
 * `config.json` im Datenordner legt den Standard fest: `{ "language": "en" }` oder `"de"`.
-  Neue Server starten auf Englisch; Server, die QuestBook schon vor 1.6 hatten, bleiben auf Deutsch.
+  Neue Server starten auf Englisch; Server, die Questwright schon vor 1.6 hatten, bleiben auf Deutsch.
 * Die Beispiel-Quests werden in der Standardsprache angelegt. Quest-Texte in `quests.json` sind in einer Sprache (der, in der du sie schreibst).
 * Die Übersetzungen stehen in `src/main/resources/lang/de.properties` und `en.properties`.
 
@@ -67,7 +73,7 @@ Hytale selbst hat kein Deutsch, darum bringt QuestBook deutsche und englische Te
 
 ## Teams (`/team`)
 
-Hytale hat kein Gruppen-System, darum bringt QuestBook ein eigenes mit (bis 8 Spieler, gespeichert in `teams.json`).
+Hytale hat kein Gruppen-System, darum bringt Questwright ein eigenes mit (bis 8 Spieler, gespeichert in `teams.json`).
 
 | Befehl | deutscher Name | Was |
 |---|---|---|

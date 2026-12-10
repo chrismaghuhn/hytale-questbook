@@ -16,7 +16,7 @@ import de.questbook.model.Quest;
 /** The pinned quests at the right edge of the screen, with live task progress. */
 public final class QuestHud extends CustomUIHud {
 
-    public static final String KEY = "QuestBook_Pinned";
+    public static final String KEY = "Questwright_Pinned";
 
     private static final String FILE = "Hud/QuestBook/PinnedQuests.ui";
     private static final int WIDTH = 310;

@@ -84,9 +84,9 @@ public final class QuestRegistry {
             problems.add("quests.json could not be read: " + e.getMessage());
         }
         for (String p : problems) {
-            logger.at(Level.WARNING).log("QuestBook: %s", p);
+            logger.at(Level.WARNING).log("Questwright: %s", p);
         }
-        logger.at(Level.INFO).log("QuestBook: %d chapters, %d quests loaded.", chapterOrder.size(), questsById.size());
+        logger.at(Level.INFO).log("Questwright: %d chapters, %d quests loaded.", chapterOrder.size(), questsById.size());
         return problems;
     }
 
@@ -294,7 +294,7 @@ public final class QuestRegistry {
             Files.copy(file, file.resolveSibling("quests.json.bak"), StandardCopyOption.REPLACE_EXISTING);
         }
         Files.write(file, defaultBytes(lang));
-        logger.at(Level.INFO).log(update ? "QuestBook: updated the unchanged example quests in %s" : "QuestBook: wrote example quests to %s", file);
+        logger.at(Level.INFO).log(update ? "Questwright: updated the unchanged example quests in %s" : "Questwright: wrote example quests to %s", file);
     }
 
     /** Always keeps the newest examples next to quests.json, to copy from. */
@@ -302,7 +302,7 @@ public final class QuestRegistry {
         try {
             Files.write(file.resolveSibling("quests.example.json"), defaultBytes(de.questbook.i18n.Lang.defaultCode()));
         } catch (IOException e) {
-            logger.at(Level.WARNING).log("QuestBook: could not write quests.example.json: %s", e.getMessage());
+            logger.at(Level.WARNING).log("Questwright: could not write quests.example.json: %s", e.getMessage());
         }
     }
 

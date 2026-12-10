@@ -30,7 +30,7 @@ public final class Config {
             try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                 c = GSON.fromJson(r, Config.class);
             } catch (Exception e) {
-                logger.at(Level.WARNING).log("QuestBook: could not read config.json: %s", e.getMessage());
+                logger.at(Level.WARNING).log("Questwright: could not read config.json: %s", e.getMessage());
             }
         }
         if (c == null) {
@@ -44,7 +44,7 @@ public final class Config {
                     GSON.toJson(c, w);
                 }
             } catch (Exception e) {
-                logger.at(Level.WARNING).log("QuestBook: could not write config.json: %s", e.getMessage());
+                logger.at(Level.WARNING).log("Questwright: could not write config.json: %s", e.getMessage());
             }
         }
         if (c.language == null) {

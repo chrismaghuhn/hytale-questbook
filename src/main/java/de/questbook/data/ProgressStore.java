@@ -43,7 +43,7 @@ public final class ProgressStore {
                     return p.fixNulls();
                 }
             } catch (Exception e) {
-                logger.at(Level.WARNING).log("QuestBook: could not read progress of %s: %s", uuid, e.getMessage());
+                logger.at(Level.WARNING).log("Questwright: could not read progress of %s: %s", uuid, e.getMessage());
             }
         }
         return new PlayerProgress();
@@ -62,7 +62,7 @@ public final class ProgressStore {
             }
             Files.move(tmp, file(uuid), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (IOException e) {
-            logger.at(Level.WARNING).log("QuestBook: could not save progress of %s: %s", uuid, e.getMessage());
+            logger.at(Level.WARNING).log("Questwright: could not save progress of %s: %s", uuid, e.getMessage());
         }
     }
 

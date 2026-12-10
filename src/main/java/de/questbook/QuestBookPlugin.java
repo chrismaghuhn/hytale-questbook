@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 /**
- * QuestBook: a quest book with chapters, quest trees, tasks and rewards.
+ * Questwright (formerly QuestBook): a quest book with chapters, quest trees, tasks and rewards.
  *
  * Files (in the plugin's data folder):
  *   quests.json          - all chapters and quests (example written on first start)
@@ -58,6 +58,7 @@ public final class QuestBookPlugin extends JavaPlugin {
 
     @Override
     protected void setup() {
+        migrateFromQuestBook();
         Config config = Config.load(getDataDirectory(), getLogger());
         Lang.setDefault(config.language);
         registry = new QuestRegistry(getDataDirectory().resolve("quests.json"), getLogger());
@@ -97,6 +98,34 @@ public final class QuestBookPlugin extends JavaPlugin {
                 }
             }
         });
+    }
+
+    /**
+     * Until 1.6.0 the mod was called "QuestBook" and kept its data in .../QuestBook_QuestBook.
+     * On the first start as Questwright, that folder is copied over (the old folder is left as it is).
+     */
+    private void migrateFromQuestBook() {
+        java.nio.file.Path dir = getDataDirectory();
+        java.nio.file.Path old = dir.resolveSibling("QuestBook_QuestBook");
+        try {
+            if (java.nio.file.Files.isRegularFile(dir.resolve("quests.json")) || !java.nio.file.Files.isDirectory(old)) {
+                return;
+            }
+            try (var paths = java.nio.file.Files.walk(old)) {
+                for (java.nio.file.Path src : (Iterable<java.nio.file.Path>) paths::iterator) {
+                    java.nio.file.Path dst = dir.resolve(old.relativize(src).toString());
+                    if (java.nio.file.Files.isDirectory(src)) {
+                        java.nio.file.Files.createDirectories(dst);
+                    } else if (!java.nio.file.Files.exists(dst)) {
+                        java.nio.file.Files.createDirectories(dst.getParent());
+                        java.nio.file.Files.copy(src, dst);
+                    }
+                }
+            }
+            getLogger().at(Level.INFO).log("Questwright: copied quests and progress from %s", old);
+        } catch (java.io.IOException e) {
+            getLogger().at(Level.WARNING).log("Questwright: could not copy old QuestBook data: %s", e.getMessage());
+        }
     }
 
     @Override
